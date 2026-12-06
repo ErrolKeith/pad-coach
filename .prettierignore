@@ -1,0 +1,16 @@
+# Build output
+dist/
+dev-dist/
+release/
+coverage/
+
+# Yarn's committed release and state
+.yarn/
+.pnp.*
+
+# JSON is formatted by VS Code's built-in JSON formatter, not Prettier.
+*.json
+
+# Playwright output
+test-results/
+playwright-report/

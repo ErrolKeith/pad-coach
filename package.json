@@ -1,0 +1,82 @@
+{
+  "name": "pad-coach",
+  "version": "0.1.0",
+  "description": "Learn the Maschine Mikro MK3: virtual controller, guided lessons, quiz and Web MIDI support.",
+  "author": "Errol Keith",
+  "license": "MIT",
+  "homepage": "https://errolkeith.github.io/pad-coach/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/errolkeith/pad-coach.git"
+  },
+  "bugs": {
+    "url": "https://github.com/errolkeith/pad-coach/issues"
+  },
+  "main": "dist/electron/main.js",
+  "private": true,
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "packageManager": "yarn@4.19.0",
+  "volta": {
+    "node": "24.22.3",
+    "yarn": "4.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:desktop": "yarn build:electron && electron . --dev",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p electron/tsconfig.json && tsc --noEmit -p e2e/tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "yarn typecheck && yarn lint && yarn format:check && yarn test && yarn build && yarn test:e2e",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "desktop": "yarn build && yarn build:electron && electron .",
+    "dist": "yarn check && yarn build:electron && electron-builder",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "icons": "node scripts/icons.mjs",
+    "postinstall": "node scripts/check-node.cjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^24.9.0",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1",
+    "oxlint": "1.94.0",
+    "oxlint-tsgolint": "7.0.2008",
+    "prettier": "3.7.4",
+    "typescript": "^5.9.0",
+    "vite": "8.3.8",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "^5.1.1"
+  },
+  "build": {
+    "appId": "com.errolkeith.padcoach",
+    "productName": "Pad Coach",
+    "files": [
+      "dist/web/**",
+      "!dist/web/**/*.map",
+      "dist/electron/**"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.music"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
+  }
+}

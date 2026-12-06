@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+release/
+.claude/settings.local.json
+coverage/
+
+# Yarn: commit the pinned release (and any patches/plugins), ignore caches and state.
+.yarn/*
+!.yarn/releases
+!.yarn/patches
+!.yarn/plugins
+.pnp.*
+
+# Playwright
+test-results/
+playwright-report/

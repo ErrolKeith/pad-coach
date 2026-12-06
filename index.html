@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pad Coach – learn the Maschine Mikro MK3</title>
+    <meta
+      name="description"
+      content="Interactive trainer for the Maschine Mikro MK3: virtual controller, guided lessons, quiz and MIDI support." />
+    <meta name="theme-color" content="#111317" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo">◼◼<br />◼◼</span>
+        <div><b>Pad Coach</b><small>Learn the Maschine Mikro MK3</small></div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button
+          role="tab"
+          data-tab="lessons"
+          class="active"
+          aria-selected="true"
+          aria-controls="tab-lessons">
+          Lessons
+        </button>
+        <button
+          role="tab"
+          data-tab="explore"
+          aria-selected="false"
+          aria-controls="tab-explore">
+          Explore
+        </button>
+        <button
+          role="tab"
+          data-tab="quiz"
+          aria-selected="false"
+          aria-controls="tab-quiz">
+          Quiz
+        </button>
+        <button
+          role="tab"
+          data-tab="cheat"
+          aria-selected="false"
+          aria-controls="tab-cheat">
+          Cheat sheet
+        </button>
+        <button
+          role="tab"
+          data-tab="midi"
+          aria-selected="false"
+          aria-controls="tab-midi">
+          Controller <span id="midiDot" class="dot"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="stage">
+        <div
+          id="device"
+          class="device"
+          aria-label="Virtual Maschine Mikro MK3"></div>
+        <div class="info" id="info">
+          <h3>Hover or press any control</h3>
+          <p>
+            Its function, its SHIFT function and tips appear here. Click
+            anywhere to enable sound.
+          </p>
+        </div>
+        <p class="keys-hint">
+          Keys: pads <kbd>Z X C V</kbd> <kbd>A S D F</kbd> <kbd>Q W E R</kbd>
+          <kbd>1 2 3 4</kbd> · <kbd>Space</kbd> Play · <kbd>P</kbd> Rec ·
+          <kbd>O</kbd> Stop · <kbd>Shift</kbd> Shift · <kbd>,</kbd>
+          <kbd>.</kbd> encoder · <kbd>/</kbd> push · more in the Cheat sheet.
+          Mouse: click hold-buttons (SHIFT, ERASE, MUTE…) once to latch them.
+        </p>
+      </section>
+
+      <aside class="panel">
+        <div class="tab" id="tab-lessons" role="tabpanel"></div>
+        <div class="tab hidden" id="tab-explore" role="tabpanel"></div>
+        <div class="tab hidden" id="tab-quiz" role="tabpanel"></div>
+        <div class="tab hidden" id="tab-cheat" role="tabpanel"></div>
+        <div class="tab hidden" id="tab-midi" role="tabpanel"></div>
+      </aside>
+    </main>
+
+    <footer>
+      Pad Coach is an unofficial learning tool, not affiliated with or endorsed
+      by Native Instruments. Maschine and Native Instruments are trademarks of
+      Native Instruments GmbH. Functions follow the standard Maschine Mikro MK3
+      workflow; see the official manual for your software version.
+    </footer>
+
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>

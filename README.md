@@ -2,6 +2,8 @@
 
 Pad Coach is an interactive app for learning the **Maschine Mikro MK3**. It runs in the browser (installable as a PWA) and as a desktop app (Electron).
 
+**Try it online: <https://errolkeith.github.io/pad-coach/>**
+
 ## Features
 
 - **Virtual controller**: every button, the encoder, the touch strip and 16 velocity-sensitive pads, with a working drum machine behind them (record, step sequencer, note repeat, swing, mute/solo, undo/redo, quantize, keyboard and chords modes, 16 patterns).
@@ -47,6 +49,10 @@ yarn icons            # re-render the PNG icons after editing public/icons/icon.
 ```
 
 `dist/web/` is a static site, and the folder to deploy: any static host works (it needs `http(s)://`, not `file://`). Production builds carry a Content Security Policy that allows only the app's own origin.
+
+### GitHub Pages
+
+`.github/workflows/deploy-pages.yml` runs four stages, each only if the one before passed: **lint** (typecheck, Oxlint, Prettier check), **test** (unit tests, then end-to-end tests against a production build), **build** (the production build of `dist/web/`) and **deploy** (publish that build to GitHub Pages). It runs on every push to `main` (or by hand from the Actions tab); pull requests to `main` run lint, test and build without deploying. The build uses relative asset paths, so it works under the `/pad-coach/` sub-path as is. One-time setup: in the repo's **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 
 ## Versions and updates
 

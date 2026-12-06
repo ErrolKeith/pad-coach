@@ -1,0 +1,110 @@
+# Pipeline: lint → test → build → deploy. A failing step fails its job, and each job
+# runs only if the one before it passed (`needs:`), so a failure stops the pipeline.
+# Pushes to main (or a manual run) go all the way to GitHub Pages; pull requests to
+# main run lint, test and build without deploying.
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploys share one group: an in-progress deploy finishes, and at most one newer run
+# waits. Each pull request gets its own group, where a new push cancels the old run.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The web app doesn't need the Electron binary.
+  ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Reads the Volta pin ("volta.node") from package.json.
+          node-version-file: package.json
+          cache: yarn
+      # Any yarn defers to the release committed in .yarn/releases (see .yarnrc.yml).
+      - run: yarn install --immutable
+      - name: Typecheck
+        run: yarn typecheck
+      - name: Lint
+        run: yarn lint
+      - name: Format check
+        run: yarn format:check
+
+  test:
+    name: Test
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: yarn
+      - run: yarn install --immutable
+      - name: Unit tests
+        run: yarn test
+      # The end-to-end tests drive a production build, so build one here to test.
+      - name: Build for end-to-end tests
+        run: yarn build
+      - name: Install Playwright browser
+        run: yarn playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: yarn test:e2e
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  build:
+    name: Build
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: yarn
+      - run: yarn install --immutable
+      - name: Build
+        run: yarn build
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+  deploy:
+    name: Deploy
+    needs: build
+    # Only after Build (and so Lint and Test) passed, and never for pull requests.
+    if: success() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

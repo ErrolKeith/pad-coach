@@ -1,8 +1,17 @@
 # Pad Coach
 
+[![Deploy](https://github.com/ErrolKeith/pad-coach/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ErrolKeith/pad-coach/actions/workflows/deploy-pages.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Pad Coach is an interactive app for learning the **Maschine Mikro MK3**. It runs in the browser (installable as a PWA) and as a desktop app (Electron).
 
 **Try it online: <https://errolkeith.github.io/pad-coach/>**
+
+![A beat programmed in Step mode on the virtual controller, then played back](docs/demo.gif)
+
+| Guided lessons                                                                    | Quiz                                                                   | Cheat sheet                                                            |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [![Lesson in progress](docs/screenshot-lessons.png)](docs/screenshot-lessons.png) | [![Quiz question](docs/screenshot-quiz.png)](docs/screenshot-quiz.png) | [![Cheat sheet](docs/screenshot-cheat.png)](docs/screenshot-cheat.png) |
 
 ## Features
 
@@ -46,6 +55,7 @@ yarn lint             # Oxlint, with type-aware rules (config: .oxlintrc.json)
 yarn format           # Prettier; JSON is left to VS Code's JSON formatter
 yarn check            # typecheck, lint, format, unit tests, build, e2e: the release gate
 yarn icons            # re-render the PNG icons after editing public/icons/icon.svg
+yarn screenshots      # re-capture the README GIF and screenshots in docs/
 ```
 
 `dist/web/` is a static site, and the folder to deploy: any static host works (it needs `http(s)://`, not `file://`). Production builds carry a Content Security Policy that allows only the app's own origin.
@@ -76,6 +86,8 @@ With the mouse, hold-buttons (SHIFT, ERASE, SELECT, MUTE, SOLO, NOTE REPEAT...) 
 - `test/`: unit tests. `e2e/`: end-to-end tests (`playwright.config.ts`).
 - `public/icons/`: web icons, copied as-is into `dist/web/icons/`. `icon.svg` is the only source; the PNGs there and the desktop icon in `resources/icon.png` are rendered from it by `scripts/icons.mjs`.
 - `scripts/check-node.cjs`: the Node version check run after `yarn install`.
+- `scripts/screenshots.mjs`: captures `docs/demo.gif` and the screenshots from the production build.
+- `docs/`: README images (generated; don't edit by hand).
 - `vite.config.mts`: build config. `vite-plugin-pwa` generates the service worker and web manifest at build time.
 - `electron/main.ts`: desktop shell, compiled to `dist/electron/main.js`.
 

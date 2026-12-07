@@ -3707,6 +3707,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"gifenc@npm:1.0.3":
+  version: 1.0.3
+  resolution: "gifenc@npm:1.0.3"
+  checksum: 10c0/34fc6b2c66c305fc556cd2f475154ce2ad68384a52ceb8253b901c8c7d9c63f2c0a5d109ceb3cb46e44c2c6155009920a286cf08a621105863aa43468e345229
+  languageName: node
+  linkType: hard
+
 "glob@npm:^11.0.1":
   version: 11.1.0
   resolution: "glob@npm:11.1.0"
@@ -4986,8 +4993,10 @@ __metadata:
     "@types/node": "npm:^24.9.0"
     electron: "npm:45.4.1"
     electron-builder: "npm:26.18.1"
+    gifenc: "npm:1.0.3"
     oxlint: "npm:1.94.0"
     oxlint-tsgolint: "npm:7.0.2008"
+    pngjs: "npm:7.0.0"
     prettier: "npm:3.7.4"
     typescript: "npm:^5.9.0"
     vite: "npm:8.3.8"
@@ -5101,6 +5110,13 @@ __metadata:
     base64-js: "npm:^1.5.1"
     xmlbuilder: "npm:^15.1.1"
   checksum: 10c0/af681277c2e541c6aab0ddee57f59459c43beeea1ee7aa2d4218aa39595fb41c068e2d2be3e4abb17e3252eaf2c1b806ecfb1d402fa5a3f4a6e1a7a32c880c9a
+  languageName: node
+  linkType: hard
+
+"pngjs@npm:7.0.0":
+  version: 7.0.0
+  resolution: "pngjs@npm:7.0.0"
+  checksum: 10c0/0d4c7a0fd476a9c33df7d0a2a73e1d56537628a668841f6995c2bca070cf30819f9254a64363266bc14ef2fee47659dd3b4f2b18eec7ab65143015139f497b38
   languageName: node
   linkType: hard
 

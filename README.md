@@ -43,7 +43,7 @@ yarn build            # typecheck + production web build into dist/web/
 yarn preview          # serve the built dist/web/ locally
 
 # Desktop
-yarn dev:desktop      # Electron on the dev server (keep `yarn dev` running)
+yarn dev:desktop      # Electron with hot reload (starts the dev server, or reuses `yarn dev`)
 yarn desktop          # production build, then launch it in Electron
 yarn dist             # full check, then build the installer into release/
 
